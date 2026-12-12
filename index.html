@@ -283,7 +283,6 @@ body:has(#library:target) .menubar a[href="#library"],
   line-height: 18px;
 }
 .infobar:empty { display: none; }
-.archive .infobar { border-bottom: var(--u) solid #000; }
 
 .content {
   flex: 1 1 auto;
@@ -327,101 +326,10 @@ body:has(#library:target) .menubar a[href="#library"],
   image-rendering: crisp-edges;
 }
 
-/* ---------- Archive windows: Finder-style list view ---------- */
-.window.archive {
-  width: min(1000px, 100%);
-  height: min(700px, calc(100dvh - var(--menu-h) - 48px));
-}
+/* ---------- Icons for the rows in the Writing, Projects and Video lists ---------- */
 .window[data-icon="doc"]  { --row-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h8v1h-8zM2 1h1v1h-1zM9 1h2v1h-2zM2 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM2 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM9 4h5v1h-5zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM4 6h6v1h-6zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM4 8h8v1h-8zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h8v1h-8zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM4 12h5v1h-5zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM2 14h12v1h-12z'/%3E%3C/svg%3E"); }
 .window[data-icon="film"] { --row-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M0 1h16v1h-16zM0 2h1v1h-1zM2 2h2v1h-2zM5 2h2v1h-2zM8 2h2v1h-2zM11 2h2v1h-2zM14 2h2v1h-2zM0 3h16v1h-16zM0 4h2v1h-2zM14 4h2v1h-2zM0 5h2v1h-2zM6 5h1v1h-1zM14 5h2v1h-2zM0 6h2v1h-2zM6 6h2v1h-2zM14 6h2v1h-2zM0 7h2v1h-2zM6 7h3v1h-3zM14 7h2v1h-2zM0 8h2v1h-2zM6 8h4v1h-4zM14 8h2v1h-2zM0 9h2v1h-2zM6 9h3v1h-3zM14 9h2v1h-2zM0 10h2v1h-2zM6 10h2v1h-2zM14 10h2v1h-2zM0 11h2v1h-2zM6 11h1v1h-1zM14 11h2v1h-2zM0 12h2v1h-2zM14 12h2v1h-2zM0 13h16v1h-16zM0 14h1v1h-1zM2 14h2v1h-2zM5 14h2v1h-2zM8 14h2v1h-2zM11 14h2v1h-2zM14 14h2v1h-2zM0 15h16v1h-16z'/%3E%3C/svg%3E"); }
 .window[data-icon="app"]  { --row-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M7 0h2v1h-2zM6 1h1v1h-1zM9 1h1v1h-1zM5 2h1v1h-1zM10 2h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM3 4h1v1h-1zM7 4h2v1h-2zM12 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM0 7h1v1h-1zM4 7h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM11 8h1v1h-1zM15 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM13 10h1v1h-1zM3 11h1v1h-1zM7 11h2v1h-2zM12 11h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM5 13h1v1h-1zM10 13h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM7 15h2v1h-2z'/%3E%3C/svg%3E"); }
-.content.list { padding: 0; scroll-padding-top: 32px; }
-.list table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.list th, .list td {
-  height: 30px;
-  padding: 0 12px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  text-align: left;
-  font-weight: normal;
-  vertical-align: middle;
-}
-.list th:nth-child(1) { width: 42%; }
-.list th:nth-child(2) { width: 38%; }
-.list td:nth-child(n+2) { font-size: 14px; }
-.list thead th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  padding: 0;
-  background: #fff;
-  box-shadow: inset 0 calc(var(--u) * -1) 0 #000;
-}
-.list thead button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  height: 100%;
-  padding: 0 12px 2px;
-  border: 0;
-  background: transparent;
-  color: #000;
-  text-align: left;
-  cursor: default;
-}
-.list thead button:focus-visible { outline: none; background: #000; color: #fff; box-shadow: inset 0 -2px 0 #000; }
-.list th[aria-sort] button span { text-decoration: underline 2px; text-underline-offset: 3px; }
-.list th[aria-sort] button::after {
-  content: "";
-  flex: none;
-  width: 7px;
-  height: 4px;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h-1zM2 1h3v1h-3zM1 2h5v1h-5zM0 3h7v1h-7z'/%3E%3C/svg%3E") center / 7px 4px no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h-1zM2 1h3v1h-3zM1 2h5v1h-5zM0 3h7v1h-7z'/%3E%3C/svg%3E") center / 7px 4px no-repeat;
-}
-.list th[aria-sort="descending"] button::after { transform: rotate(180deg); }
-.list tbody tr:first-child td { border-top: 4px solid transparent; }
-.list tbody td { cursor: default; -webkit-user-select: none; user-select: none; }
-.list .item { color: inherit; text-decoration: none; cursor: default; -webkit-tap-highlight-color: transparent; }
-.list .item:focus { outline: none; }
-.list .item::before {
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  margin-right: 10px;
-  vertical-align: -2px;
-  background: currentColor;
-  -webkit-mask: var(--row-icon) center / 16px 16px no-repeat;
-  mask: var(--row-icon) center / 16px 16px no-repeat;
-}
-.list tr.overview .item::before {
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h8v1h-8zM2 1h1v1h-1zM9 1h2v1h-2zM2 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM2 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM9 4h5v1h-5zM2 5h1v1h-1zM7 5h3v1h-3zM13 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM8 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM2 14h12v1h-12z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h8v1h-8zM2 1h1v1h-1zM9 1h2v1h-2zM2 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM2 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM9 4h5v1h-5zM2 5h1v1h-1zM7 5h3v1h-3zM13 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM8 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM2 14h12v1h-12z'/%3E%3C/svg%3E");
-}
-.list tr.selected td { background: #000; color: #fff; }
-.list table:has(tbody tr) + .empty { display: none; }
-.list .empty { padding: 14px 12px 14px 38px; }
-
-.detail {
-  flex: none;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 20px;
-  align-items: center;
-  min-height: 96px;
-  padding: 12px 16px 14px;
-  border-top: 6px double #000;
-}
-.detail p { grid-column: 1; margin: 0; overflow: hidden; }
-.detail .d-title { white-space: nowrap; text-overflow: ellipsis; line-height: 24px; }
-.detail .d-text { font-size: 14px; line-height: 1.5; max-width: 60em; }
-.detail .d-where { font-size: 14px; line-height: 22px; }
-.detail .d-open { grid-column: 2; grid-row: 1 / span 3; }
-.detail [hidden] { display: none; }
 
 /* ---------- Library: a journal, one entry after another ---------- */
 .window.journal {
@@ -882,12 +790,6 @@ a.push { color: #000; text-decoration: none; }
   .about { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 18px 22px; justify-items: start; }
   .about > div { padding-bottom: 0; }
   .portrait { width: 216px; }
-  .list th:nth-child(2), .list td:nth-child(2) { display: none; }
-  .list th:nth-child(1) { width: 70%; }
-  .list td { padding: 0 8px; }
-  .list thead button { padding: 0 8px 2px; }
-  .list .item::before { margin-right: 8px; }
-  .detail { min-height: 0; }
   .window.browser { height: calc(100dvh - var(--menu-h) - 20px); }
   .browser-body { flex-direction: column; }
   .dir { flex: 0 1 auto; max-height: 40%; border-right: 0; border-bottom: var(--u) solid #000; }
@@ -1004,23 +906,17 @@ a.push { color: #000; text-decoration: none; }
     </section>
 
     <!--
-      WRITING is a two-pane browser: titles on the left, the selected piece on the right.
-      Each piece is one <li> in the list:
+      WRITING, PROJECTS and VIDEO are two-pane browsers: titles on the left, the selected item on the right.
+      Each item is one <li> in the list:
         <li data-art="art/writing/name.png" data-href="https://…" data-comment="Short line" data-pub="EXO" data-desc="Longer description (optional)">
           <span class="item">Title</span>
         </li>
-      data-art is a one-bit picture, 272 × 153 pixels (16:9), shown at twice its size.
-      No link yet? Leave out data-href. The first <li>, class="overview", is the section's Overview:
-      it stays at the top and is what the window opens on.
-
-      ARCHIVES (Projects, Video) use a Finder-style list.
-      Each row is one item:  Name | Comments | third column (Publication / Role / Where)
-        <tr><td><a href="https://…">Title</a></td><td>Short comment</td><td>EXO</td></tr>
-      No link yet? Use <span> instead of <a>:  <td><span>Title</span></td>
-      The first row, class="overview", is the section's Overview file: it stays pinned at the top,
-      opens selected, and its text shows in the strip at the foot of the window.
-      The strip shows a row's comment. For a short comment in the list and a longer description
-      in the strip, put the longer one on the row:  <tr data-desc="Longer description">
+      data-art is a one-bit picture, 272 × 153 pixels (16:9), shown at twice its size. Writing's pictures are in
+      art/writing/, Projects' in art/projects/, Video's in art/video/.
+      data-pub is the line at the foot of the details: the publication (Writing), your role (Projects) or where
+      it's hosted (Video). The link's address is added after it unless it says the same thing (YouTube · youtube.com).
+      No link yet? Leave out data-href and the Open button is greyed out. The first <li>, class="overview", is the
+      section's Overview: it stays at the top and is what the window opens on.
     -->
 
     <section class="window browser" id="writing" data-icon="doc" aria-labelledby="writing-title">
@@ -1084,59 +980,119 @@ a.push { color: #000; text-decoration: none; }
       </div>
     </section>
 
-    <section class="window archive" id="projects" data-icon="app" aria-labelledby="projects-title">
+    <section class="window browser" id="projects" data-icon="app" aria-labelledby="projects-title">
       <div class="titlebar">
         <a class="close" href="#" aria-label="Close Projects" title="Close"></a>
         <h2 class="title" id="projects-title" tabindex="-1">Projects</h2>
       </div>
       <p class="infobar" aria-hidden="true"></p>
-      <div class="content list">
-        <table>
-          <thead><tr><th scope="col">Name</th><th scope="col">Comments</th><th scope="col">Role</th></tr></thead>
-          <tbody>
-            <tr class="overview"><td><span>Overview</span></td><td>I use emerging tools to tell new types of stories that (hopefully) bring us humans together.</td><td></td></tr>
-            <tr data-desc="An interactive storytelling platform that transforms ideas (or whole books) into animated graphic novels called LORE"><td><a href="https://www.loremachine.world/">Lore Machine</a></td><td>TikTok with a Plot</td><td>Founder and CEO</td></tr>
-            <tr data-desc="EXO is a Substack that wanders the vast netherworld between scientifically proven and completely unexplainable."><td><a href="https://exo.substack.com/">EXO</a></td><td>Exploring the unseeable</td><td>Writer</td></tr>
-            <tr><td><a href="https://www.vice.com/en">VICE Media</a></td><td>Media company</td><td>Head of Publishing</td></tr>
-            <tr><td><a href="https://www.vice.com/en/section/tech">Motherboard</a></td><td>Science &amp; technology channel</td><td>Founder and Publisher</td></tr>
-            <tr><td><span>The Gateway</span></td><td>Consciousness experiment</td><td>Author</td></tr>
-            <tr><td><span>The CryptoLexicon</span></td><td>An on-chain Wikipedia</td><td>Conjurer of Coins</td></tr>
-          </tbody>
-        </table>
-        <p class="empty">Nothing here yet.</p>
+      <div class="browser-body">
+        <ul class="dir" aria-label="Projects">
+          <li data-art="art/projects/overview.png" class="overview" data-comment="I use emerging tools to tell new types of stories that (hopefully) bring us humans together.">
+            <span class="item">Overview</span>
+          </li>
+          <li data-art="art/projects/loremachine.png" data-href="https://www.loremachine.world/" data-comment="TikTok with a Plot" data-pub="Founder and CEO" data-desc="An interactive storytelling platform that transforms ideas (or whole books) into animated graphic novels called LORE">
+            <span class="item">Lore Machine</span>
+          </li>
+          <li data-art="art/projects/exo.png" data-href="https://exo.substack.com/" data-comment="Exploring the unseeable" data-pub="Writer" data-desc="EXO is a Substack that wanders the vast netherworld between scientifically proven and completely unexplainable.">
+            <span class="item">EXO</span>
+          </li>
+          <li data-art="art/projects/vice.png" data-href="https://www.vice.com/en" data-comment="Media company" data-pub="Head of Publishing">
+            <span class="item">VICE Media</span>
+          </li>
+          <li data-art="art/projects/motherboard.png" data-href="https://www.vice.com/en/section/tech" data-comment="Science &amp; technology channel" data-pub="Founder and Publisher">
+            <span class="item">Motherboard</span>
+          </li>
+          <li data-art="art/projects/gateway.png" data-comment="Consciousness experiment" data-pub="Author">
+            <span class="item">The Gateway</span>
+          </li>
+          <li data-art="art/projects/cryptolexicon.png" data-comment="An on-chain Wikipedia" data-pub="Conjurer of Coins">
+            <span class="item">The CryptoLexicon</span>
+          </li>
+        </ul>
+        <div class="pane">
+          <img class="pane-art" alt="" width="272" height="153" hidden>
+          <h3 class="pane-title"></h3>
+          <p class="pane-comment"></p>
+          <p class="pane-desc"></p>
+          <div class="pane-foot">
+            <p class="pane-where"></p>
+            <button class="push pane-open" type="button">Open</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="window archive" id="video" data-icon="film" aria-labelledby="video-title">
+    <section class="window browser" id="video" data-icon="film" aria-labelledby="video-title">
       <div class="titlebar">
         <a class="close" href="#" aria-label="Close Video" title="Close"></a>
         <h2 class="title" id="video-title" tabindex="-1">Video</h2>
       </div>
       <p class="infobar" aria-hidden="true"></p>
-      <div class="content list">
-        <table>
-          <thead><tr><th scope="col">Name</th><th scope="col">Comments</th><th scope="col">Where</th></tr></thead>
-          <tbody>
-            <tr class="overview" data-desc="I produce video exploring our shared future."><td><span>Overview</span></td><td>Docs, music videos and weird stuff</td><td></td></tr>
-            <tr><td><a href="https://www.youtube.com/watch?v=-TN6lMGrDPI">Dear Future</a></td><td>Tomorrow is today</td><td>YouTube</td></tr>
-            <tr data-desc="Netflix feature film tackling science’s most unanswered questions"><td><a href="https://www.youtube.com/watch?v=htk30zpNalM">The Most Unknown</a></td><td>Netflix feature documentary</td><td>YouTube</td></tr>
-            <tr><td><a href="https://www.youtube.com/watch?v=lDthtLCzhhw">The Rap Monument</a></td><td>1 soundscape, 3 cities, 30 MCs</td><td>YouTube</td></tr>
-            <tr><td><a href="https://www.letsformgroup.xyz/">Let’s Form Group</a></td><td>The future of community</td><td>letsformgroup.xyz</td></tr>
-            <tr><td><a href="https://www.youtube.com/watch?v=yCQOAcsjx1o">Phreaked Out</a></td><td>Hacker’s field guide</td><td>YouTube</td></tr>
-            <tr><td><a href="https://www.youtube.com/watch?v=0s5muI14wHM">Humans+</a></td><td>Biohacking series</td><td>YouTube</td></tr>
-            <tr><td><a href="https://www.youtube.com/watch?v=69LDbyl4Xjs">Monkey Island</a></td><td>The lab-tested chimpanzees of Liberia</td><td>YouTube</td></tr>
-            <tr data-desc="The beautiful and twisted relationship between man and nature"><td><a href="https://www.youtube.com/watch?v=X9uVki-69Pk">Symbiotic</a></td><td>Twisted relationship between man and nature</td><td>YouTube</td></tr>
-            <tr><td><a href="https://www.youtube.com/watch?v=KHDL9iGxDPM">Sound Builders</a></td><td>Re-think noise</td><td>YouTube</td></tr>
-            <tr data-desc="Inside the minds of the world’s greatest electronic artists"><td><a href="https://www.youtube.com/watch?v=Kc3UVD7U4yM">Electric Independence</a></td><td>The greatest electronic artists</td><td>YouTube</td></tr>
-            <tr><td><a href="https://www.youtube.com/watch?v=vcH0TAdR8FE">Upgrade</a></td><td>Higher tech for humankind</td><td>YouTube</td></tr>
-            <tr><td><a href="https://www.youtube.com/watch?v=9v_0HD7iOz4">Hello World</a></td><td>Technology’s untold origin stories</td><td>YouTube</td></tr>
-            <tr><td><a href="https://www.youtube.com/watch?v=a-KD4QNGwcU">Connected</a></td><td>Sci-fi short with Pamela Anderson</td><td>YouTube</td></tr>
-            <tr><td><a href="https://www.youtube.com/watch?v=W1CSdYsJIWQ">Speed Daemons</a></td><td>The future of hauling ass</td><td>YouTube</td></tr>
-            <tr data-desc="Executive producer"><td><a href="https://www.youtube.com/watch?v=iGXB3rEndN8">Music video for Zeds Dead</a></td><td>Zombies!</td><td>YouTube</td></tr>
-            <tr data-desc="Executive producer"><td><a href="https://www.youtube.com/watch?v=ILxORt-uCjA">Music video for Sébastien Tellier</a></td><td>Underwater orgy</td><td>YouTube</td></tr>
-          </tbody>
-        </table>
-        <p class="empty">Nothing here yet.</p>
+      <div class="browser-body">
+        <ul class="dir" aria-label="Video">
+          <li data-art="art/video/overview.png" class="overview" data-comment="Docs, music videos and weird stuff" data-desc="I produce video exploring our shared future.">
+            <span class="item">Overview</span>
+          </li>
+          <li data-art="art/video/dearfuture.png" data-href="https://www.youtube.com/watch?v=-TN6lMGrDPI" data-comment="Tomorrow is today" data-pub="YouTube">
+            <span class="item">Dear Future</span>
+          </li>
+          <li data-art="art/video/mostunknown.png" data-href="https://www.youtube.com/watch?v=htk30zpNalM" data-comment="Netflix feature documentary" data-pub="YouTube" data-desc="Netflix feature film tackling science’s most unanswered questions">
+            <span class="item">The Most Unknown</span>
+          </li>
+          <li data-art="art/video/rapmonument.png" data-href="https://www.youtube.com/watch?v=lDthtLCzhhw" data-comment="1 soundscape, 3 cities, 30 MCs" data-pub="YouTube">
+            <span class="item">The Rap Monument</span>
+          </li>
+          <li data-art="art/video/formgroup.png" data-href="https://www.letsformgroup.xyz/" data-comment="The future of community" data-pub="letsformgroup.xyz">
+            <span class="item">Let’s Form Group</span>
+          </li>
+          <li data-art="art/video/phreaked.png" data-href="https://www.youtube.com/watch?v=yCQOAcsjx1o" data-comment="Hacker’s field guide" data-pub="YouTube">
+            <span class="item">Phreaked Out</span>
+          </li>
+          <li data-art="art/video/humansplus.png" data-href="https://www.youtube.com/watch?v=0s5muI14wHM" data-comment="Biohacking series" data-pub="YouTube">
+            <span class="item">Humans+</span>
+          </li>
+          <li data-art="art/video/monkeyisland.png" data-href="https://www.youtube.com/watch?v=69LDbyl4Xjs" data-comment="The lab-tested chimpanzees of Liberia" data-pub="YouTube">
+            <span class="item">Monkey Island</span>
+          </li>
+          <li data-art="art/video/symbiotic.png" data-href="https://www.youtube.com/watch?v=X9uVki-69Pk" data-comment="Twisted relationship between man and nature" data-pub="YouTube" data-desc="The beautiful and twisted relationship between man and nature">
+            <span class="item">Symbiotic</span>
+          </li>
+          <li data-art="art/video/soundbuilders.png" data-href="https://www.youtube.com/watch?v=KHDL9iGxDPM" data-comment="Re-think noise" data-pub="YouTube">
+            <span class="item">Sound Builders</span>
+          </li>
+          <li data-art="art/video/electric.png" data-href="https://www.youtube.com/watch?v=Kc3UVD7U4yM" data-comment="The greatest electronic artists" data-pub="YouTube" data-desc="Inside the minds of the world’s greatest electronic artists">
+            <span class="item">Electric Independence</span>
+          </li>
+          <li data-art="art/video/upgrade.png" data-href="https://www.youtube.com/watch?v=vcH0TAdR8FE" data-comment="Higher tech for humankind" data-pub="YouTube">
+            <span class="item">Upgrade</span>
+          </li>
+          <li data-art="art/video/helloworld.png" data-href="https://www.youtube.com/watch?v=9v_0HD7iOz4" data-comment="Technology’s untold origin stories" data-pub="YouTube">
+            <span class="item">Hello World</span>
+          </li>
+          <li data-art="art/video/connected.png" data-href="https://www.youtube.com/watch?v=a-KD4QNGwcU" data-comment="Sci-fi short with Pamela Anderson" data-pub="YouTube">
+            <span class="item">Connected</span>
+          </li>
+          <li data-art="art/video/speeddaemons.png" data-href="https://www.youtube.com/watch?v=W1CSdYsJIWQ" data-comment="The future of hauling ass" data-pub="YouTube">
+            <span class="item">Speed Daemons</span>
+          </li>
+          <li data-art="art/video/zedsdead.png" data-href="https://www.youtube.com/watch?v=iGXB3rEndN8" data-comment="Zombies!" data-pub="YouTube" data-desc="Executive producer">
+            <span class="item">Music video for Zeds Dead</span>
+          </li>
+          <li data-art="art/video/tellier.png" data-href="https://www.youtube.com/watch?v=ILxORt-uCjA" data-comment="Underwater orgy" data-pub="YouTube" data-desc="Executive producer">
+            <span class="item">Music video for Sébastien Tellier</span>
+          </li>
+        </ul>
+        <div class="pane">
+          <img class="pane-art" alt="" width="272" height="153" hidden>
+          <h3 class="pane-title"></h3>
+          <p class="pane-comment"></p>
+          <p class="pane-desc"></p>
+          <div class="pane-foot">
+            <p class="pane-where"></p>
+            <button class="push pane-open" type="button">Open</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2598,189 +2554,7 @@ a.push { color: #000; text-decoration: none; }
     if (location.hash) location.hash = "";
   }
 
-  /* =========================================================
-     Archive windows: a Finder list view. Click selects,
-     double-click (or Return, or the Open button) opens.
-     On touch screens, tapping a selected row opens it.
-     ========================================================= */
-  function setupArchive(win) {
-    const tbody = $("tbody", win);
-    const list = $(".list", win);
-    const bar = $(".infobar", win);
-    const rows = $$("tr", tbody);
-    const overview = $("tr.overview", tbody);
-    const n = rows.filter((r) => r !== overview).length;   // the Overview file isn't counted as an item
-    const notes = win.dataset.kind === "notes";
-    if (notes) rows.forEach((r) => {
-      const words = r.cells[1] ? r.cells[1].textContent.trim().split(/\s+/).filter(Boolean).length : 0;
-      if (words > 100) console.warn("Library entry \"" + r.cells[0].textContent.trim() + "\" is " + words + " words; the limit is 100.");
-    });
-    const itemOf = (tr) => tr.cells[0].querySelector(".item");
-    let selected = null;
-    let pointer = "mouse";
-
-    rows.forEach((tr, i) => {
-      tr.dataset.order = i;
-      const cell = tr.cells[0];
-      let item = cell.querySelector("a, span");
-      if (!item) {
-        item = document.createElement("span");
-        item.textContent = cell.textContent.trim();
-        cell.textContent = "";
-        cell.append(item);
-      }
-      item.classList.add("item");
-      item.tabIndex = -1;
-      // Rows aren't live links once the script runs: one click selects, opening is explicit.
-      if (item.matches("a[href]")) {
-        item.dataset.href = item.getAttribute("href");
-        item.removeAttribute("href");
-        item.setAttribute("role", "link");
-      }
-      [...tr.cells].forEach((td) => { if (td.textContent.trim()) td.title = td.textContent.trim(); });
-    });
-    if (n) itemOf(rows[0]).tabIndex = 0;
-
-    // Detail strip at the foot of the window.
-    const detail = document.createElement("div");
-    detail.className = "detail";
-    detail.innerHTML = '<p class="d-title"></p><p class="d-text"></p><p class="d-where"></p><button class="push d-open" type="button">Open</button>';
-    win.append(detail);
-    const dTitle = $(".d-title", detail), dText = $(".d-text", detail), dWhere = $(".d-where", detail), openBtn = $(".d-open", detail);
-    function show() {
-      const count = n === 1 ? "1 item" : n + " items";
-      if (!selected || selected === overview) {
-        // nothing selected, or the Overview file: show the section overview
-        bar.textContent = count;
-        dTitle.hidden = !selected;
-        dTitle.textContent = selected ? itemOf(selected).textContent.trim() : "";
-        dWhere.hidden = openBtn.hidden = true;
-        dText.textContent = overview ? (overview.dataset.desc || overview.cells[1].textContent).trim() : "";
-        detail.hidden = !dText.textContent;
-        return;
-      }
-      const item = itemOf(selected);
-      const href = item.dataset.href || "";
-      const url = href ? new URL(href, location.href) : null;
-      bar.textContent = "1 of " + n + " selected";
-      detail.hidden = false;
-      dTitle.hidden = dWhere.hidden = openBtn.hidden = false;
-      dTitle.textContent = item.textContent.trim();
-      dText.textContent = (selected.dataset.desc || (selected.cells[1] ? selected.cells[1].textContent : "")).trim();
-      if (notes) {
-        // Library entries are text, not links: show the word count instead of an Open button.
-        const words = dText.textContent.split(/\s+/).filter(Boolean).length;
-        dWhere.textContent = words + (words === 1 ? " word" : " words") + (words > 100 ? " (over the 100-word limit)" : "");
-        openBtn.hidden = true;
-        return;
-      }
-      dWhere.textContent = url ? (/^https?:$/.test(url.protocol) ? url.hostname.replace(/^www\./, "") : href.replace(/^mailto:/, "")) : "No link yet";
-      openBtn.disabled = !url;
-    }
-
-    function select(tr, focus) {
-      if (selected) selected.classList.remove("selected");
-      rows.forEach((r) => { itemOf(r).tabIndex = -1; });
-      selected = tr;
-      if (tr) {
-        tr.classList.add("selected");
-        const item = itemOf(tr);
-        item.tabIndex = 0;
-        if (focus) item.focus({ preventScroll: true });
-        tr.scrollIntoView({ block: "nearest" });
-      } else if (n) {
-        itemOf($("tr", tbody)).tabIndex = 0;
-      }
-      show();
-    }
-
-    let lastOpen = 0;
-    function open(tr) {
-      const href = tr && itemOf(tr).dataset.href;
-      if (!href || Date.now() - lastOpen < 800) return;
-      lastOpen = Date.now();
-      const a = document.createElement("a");
-      a.href = href;
-      if (/^https?:/.test(a.href)) { a.target = "_blank"; a.rel = "noopener"; }
-      document.body.append(a);
-      a.click();
-      a.remove();
-    }
-
-    let selectedAtPress = null;
-    tbody.addEventListener("pointerdown", (e) => { pointer = e.pointerType || "mouse"; selectedAtPress = selected; });
-    tbody.addEventListener("click", (e) => {
-      const tr = e.target.closest("tr");
-      if (!tr) return;
-      e.preventDefault();
-      if (pointer !== "mouse" && tr === selectedAtPress) { open(tr); return; }
-      select(tr, true);
-    });
-    tbody.addEventListener("dblclick", (e) => {
-      const tr = e.target.closest("tr");
-      if (!tr || pointer !== "mouse") return;   // touch uses tap-again instead
-      e.preventDefault();
-      open(tr);
-    });
-    tbody.addEventListener("focusin", (e) => {
-      const tr = e.target.closest("tr");
-      if (tr && tr !== selected) select(tr, false);
-    });
-    tbody.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        open(selected);
-        return;
-      }
-      const order = $$("tr", tbody);
-      const i = order.indexOf(selected);
-      let next = null;
-      if (e.key === "ArrowDown") next = order[Math.min(i + 1, order.length - 1)];
-      else if (e.key === "ArrowUp") next = order[Math.max(i - 1, 0)];
-      else if (e.key === "Home") next = order[0];
-      else if (e.key === "End") next = order[order.length - 1];
-      else return;
-      e.preventDefault();
-      if (next) select(next, true);
-    });
-    // Clicking empty space in the list clears the selection, as in the Finder.
-    list.addEventListener("click", (e) => {
-      if (!e.target.closest("tr")) select(null, false);
-    });
-    openBtn.addEventListener("click", () => open(selected));
-
-    // Sortable columns. A third click returns to the original order.
-    $$("thead th", win).forEach((th, col) => {
-      const label = document.createElement("span");
-      label.textContent = th.textContent.trim();
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.append(label);
-      btn.title = "Sort by " + label.textContent;
-      th.textContent = "";
-      th.append(btn);
-      btn.addEventListener("click", () => {
-        const now = th.getAttribute("aria-sort");
-        const next = now === "ascending" ? "descending" : now === "descending" ? null : "ascending";
-        $$("thead th", win).forEach((h) => h.removeAttribute("aria-sort"));
-        if (next) th.setAttribute("aria-sort", next);
-        const text = (tr) => tr.cells[col].textContent.trim().replace(/^[“"‘']/, "");
-        const sorted = rows.slice().sort((a, b) => {
-          if (a === overview) return -1;                           // Overview stays pinned on top
-          if (b === overview) return 1;
-          if (!next) return a.dataset.order - b.dataset.order;
-          const x = text(a), y = text(b);
-          if (!x !== !y) return x ? -1 : 1;                         // blanks last
-          return (next === "ascending" ? 1 : -1) * x.localeCompare(y, undefined, { numeric: true, sensitivity: "base" });
-        });
-        tbody.append(...sorted);
-        if (selected) selected.scrollIntoView({ block: "nearest" });
-      });
-    });
-
-    if (overview) select(overview, false); else show();
-  }
-  /* Browser windows (Writing): pick a title on the left, read about it on the right. */
+  /* Browser windows (Writing, Projects, Video): pick a title on the left, read about it on the right. */
   function setupBrowser(win) {
     const dir = $(".dir", win), bar = $(".infobar", win), pane = $(".pane", win);
     const items = $$("li", dir);
@@ -2815,7 +2589,10 @@ a.push { color: #000; text-decoration: none; }
       const href = li.dataset.href || "";
       let host = "";
       try { host = href ? new URL(href, location.href).hostname.replace(/^www\./, "") : ""; } catch (e) { /* not a web address */ }
-      where.textContent = [li.dataset.pub, host].filter(Boolean).join(" · ");
+      const pub = li.dataset.pub || "";
+      const squash = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (pub && host && squash(host).startsWith(squash(pub))) host = "";
+      where.textContent = [pub, host].filter(Boolean).join(" · ");
       foot.hidden = li === overview;
       openBtn.disabled = !href;
       bar.textContent = li === overview ? (n === 1 ? "1 item" : n + " items") : "1 of " + n + " selected";
@@ -2866,7 +2643,6 @@ a.push { color: #000; text-decoration: none; }
     select(overview || items[0]);
   }
   $$(".window.browser").forEach(setupBrowser);
-  $$(".archive").forEach(setupArchive);
   loadLibrary().then(fillLibrary);
 
   /* =========================================================
